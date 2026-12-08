@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADGM Electronics Demonstrator - Live Telemetry</title>
+<style>
+:root{--bg:#070b16;--card:#0f172a;--line:#1e2a44;--mut:#7c8db0;--txt:#e6edf9;--cy:#38bdf8;--gr:#22c55e;--bl:#3b82f6;--rd:#ef4444;--am:#f59e0b;--pu:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 20% 0,#0f1c3a 0,var(--bg) 55%);color:var(--txt);min-height:100vh;padding:20px 20px 84px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1200px;margin:0 auto 14px}
+h1{margin:0;font-size:20px;letter-spacing:2px;text-transform:uppercase}
+h1 small{display:block;font-size:11px;color:var(--mut);letter-spacing:1px;margin-top:4px}
+.right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#link{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-right:4px}
+#link i{width:9px;height:9px;border-radius:50%;background:#475569}
+#link.on i{background:var(--gr);box-shadow:0 0 8px var(--gr)}
+#link.demo i{background:var(--pu);box-shadow:0 0 8px var(--pu)}
+button{padding:9px 16px;font-weight:600;font-size:13px;border:1px solid #2b3a5a;border-radius:8px;background:rgba(148,163,184,.09);color:#c3cee4;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+button:hover:not(:disabled){background:rgba(148,163,184,.17);border-color:#41557f;color:#e6edf9}
+button:disabled{opacity:.4;cursor:not-allowed}
+#demoBtn,#floatDemo{background:rgba(139,120,220,.14);border-color:#4a4784;color:#d3cdf6}
+#demoBtn:hover:not(:disabled),#floatDemo:hover:not(:disabled){background:rgba(139,120,220,.26);border-color:#6560b0;color:#efeaff}
+#disconnectBtn{background:rgba(190,100,110,.10);border-color:#5f3a45;color:#d9b3b9}
+#disconnectBtn:hover:not(:disabled){background:rgba(190,100,110,.20);border-color:#85505c;color:#f0d3d7}
+#floatDemo{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;padding:12px 28px;border-radius:999px;font-size:14px;background:rgba(32,29,68,.92);backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.55)}
+#floatDemo:hover:not(:disabled){background:rgba(52,47,104,.95)}
+#demoBanner{max-width:1200px;margin:0 auto 14px;padding:9px 14px;border:1px solid #5b3fd1;background:rgba(124,58,237,.14);color:#cdbfff;border-radius:10px;font-size:12px;letter-spacing:1px;text-align:center}
+#demoBanner[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;max-width:1200px;margin:0 auto 14px}
+.s12{grid-column:span 12}.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.s2,.s3,.s4{grid-column:span 1}.s6,.s12{grid-column:span 2}}
+.card{background:linear-gradient(160deg,var(--card),#0b1223);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:.25s}
+.card h2{margin:0 0 10px;font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.v{font-size:24px;font-weight:700;color:var(--cy);transition:color .25s}
+.v small{font-size:13px;color:var(--mut);font-weight:400}
+.sub{font-size:11px;color:var(--mut);margin-top:6px;min-height:14px}
+#dir{font-size:18px;line-height:29px}
+.sm{padding:10px 14px}.sm h2{margin-bottom:6px}.sm .v{font-size:16px}
+.big{display:flex;flex-direction:column;justify-content:center}.big .v{font-size:44px;letter-spacing:2px}.big .sub{font-size:14px}
+#evt{transition:border-color .08s,box-shadow .08s}
+#evt.fire{border-color:var(--rd);box-shadow:0 0 28px rgba(239,68,68,.55)}
+#evtv{color:var(--mut)}
+.bar{position:relative;height:14px;background:#0a1020;border:1px solid var(--line);border-radius:7px;margin-top:10px;overflow:hidden}
+.bar .zone{position:absolute;left:0;top:0;bottom:0;background:rgba(59,130,246,.22);border-right:2px dashed #3b82f6}
+.bar .dot{position:absolute;top:1px;width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);left:0;transition:left .2s,opacity .2s}
+.conf{height:8px;background:#0a1020;border-radius:4px;margin-top:10px;overflow:hidden}
+.conf div{height:100%;width:0;background:linear-gradient(90deg,var(--rd),var(--am),var(--gr));transition:width .3s}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;max-width:1200px;margin:0 auto 14px}
+canvas{width:100%;height:190px;display:block}
+.flow{display:flex;align-items:center;justify-content:space-around;gap:14px;flex-wrap:wrap}
+.flow em{color:#3b4a6b;font-style:normal;font-size:22px}
+.lamp{display:flex;align-items:center;gap:12px}
+.lamp i{width:28px;height:28px;border-radius:50%;background:#1a2440;border:1px solid var(--line);transition:background .08s,box-shadow .08s}
+.lamp b{display:block;font-size:13px;letter-spacing:1px;color:var(--mut)}
+.lamp span{font-size:11px;color:#55668a}
+.lamp.on b{color:var(--txt)}
+.lamp.on i{background:var(--c);box-shadow:0 0 20px var(--c),0 0 6px var(--c)}
+#lG{--c:#22c55e}#lB{--c:#3b82f6}#lR{--c:#ef4444}
+#log{font:12px Consolas,monospace;color:var(--mut);max-height:130px;overflow:auto}
+#log div{padding:3px 0;border-bottom:1px solid #111a2e}
+footer{max-width:1200px;margin:14px auto 0;font-size:11px;color:#55668a;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>ADGM Electronics Demonstrator<small>Live telemetry &middot; low-voltage tabletop proof-of-concept</small></h1>
+  <div class="right">
+    <span id="link"><i></i><span id="linkTxt">DISCONNECTED</span></span>
+    <button id="soundBtn">&#128266; Sound: On</button>
+    <button id="demoBtn">&#9654; Start Demo</button>
+    <button id="connectBtn">Connect Serial Port</button>
+    <button id="disconnectBtn" style="display:none">Disconnect Serial</button>
+  </div>
+</header>
+<div id="demoBanner" hidden>DEMO MODE &middot; SIMULATED DATA &middot; NO HARDWARE CONNECTED</div>
+
+<div class="grid">
+  <div class="card s12"><h2>Hardware LEDs &middot; mirrored on screen</h2>
+    <div class="flow">
+      <div class="lamp" id="lG"><i></i><div><b>SEARCHING</b><span>Green &middot; steady</span></div></div><em>&rarr;</em>
+      <div class="lamp" id="lB"><i></i><div><b>TARGET DETECTED</b><span>Blue &middot; steady</span></div></div><em>&rarr;</em>
+      <div class="lamp" id="lR"><i></i><div><b>SIMULATED EVENT</b><span>Red &middot; flashing</span></div></div><em>&#8635; auto-reset</em>
+    </div></div>
+  <div class="card s3"><h2>System State</h2><div class="v" id="state">OFFLINE</div><div class="sub">from firmware</div></div>
+  <div class="card s2"><h2>Target Detected</h2><div class="v" id="det">--</div><div class="sub" id="zoneTxt">zone</div></div>
+  <div class="card s3"><h2>Distance</h2><div class="v" id="dist">-- <small>cm</small></div>
+    <div class="bar"><div class="zone" id="zone"></div><div class="dot" id="dot"></div></div><div class="sub">0 &ndash; 100 cm scale</div></div>
+  <div class="card s2"><h2>Movement</h2><div class="v" id="dir">--</div><div class="sub">derived on laptop</div></div>
+  <div class="card s2"><h2>Est. Speed</h2><div class="v" id="spd">-- <small>cm/s</small></div><div class="sub">derived on laptop</div></div>
+  <div class="card s2 sm"><h2>Sensor A</h2><div class="v" id="sens">OFFLINE</div><div class="sub" id="rate">-- Hz</div></div>
+  <div class="card s2"><h2>Confidence</h2><div class="v" id="conf">--</div><div class="conf"><div id="confBar"></div></div></div>
+  <div class="card s2"><h2>Tracking</h2><div class="v" id="trk">--</div><div class="sub">consecutive valid reads</div></div>
+  <div class="card s6 big" id="evt"><h2>Simulated Event</h2><div class="v" id="evtv">IDLE</div><div class="sub" id="evtc">count: 0</div></div>
+</div>
+
+<div class="charts">
+  <div class="card"><h2>Distance (cm) &middot; last 30 s</h2><canvas id="c1"></canvas></div>
+  <div class="card"><h2>Speed (cm/s, + = approaching) &middot; last 30 s</h2><canvas id="c2"></canvas></div>
+</div>
+
+<div class="card" style="max-width:1200px;margin:0 auto"><h2>Event Log</h2><div id="log"></div></div>
+
+<footer>
+  With hardware connected, the firmware sends only <b>state</b> and <b>distance</b>. Movement, speed, confidence and tracking are computed in the browser from the last few distance readings
+  (linear fit over ~1.5 s), so they are estimates. Confidence is a heuristic based on the share of valid echoes and how noisy the readings are. Only one sensor (Sensor A) is used.
+  The LED strip is driven by the state messages, not read from the LED pins. Demo mode plays a simulated approach cycle and involves no hardware. The alarm sound is generated by the browser and follows the red flashes; it is not the hardware buzzer.
+</footer>
+
+<button id="floatDemo">&#9654; Start Demo</button>
+
+<script>
+const DETECT_CM = 50;      // detection zone shown on screen and used by demo mode - keep equal to DETECT_CM in main.cpp
+const CLEAR_CM  = DETECT_CM + 5;
+const SCALE_CM  = 100;     // display scale for proximity bar
+const WINDOW_MS = 30000;   // graph window
+const $ = id => document.getElementById(id);
+const hist = [];           // {t, d (null if no echo), v (null if unknown)}
+let mode = 'idle';         // 'idle' | 'demo' | 'serial'
+let streak = 0, lastRx = 0, evtCount = 0, prevState = '', rxTimes = [];
+let flashTimer = null, demoTimer = null, demo = null;
+let port = null, reader = null;
+
+$('zone').style.width = (DETECT_CM / SCALE_CM * 100) + '%';
+$('zoneTxt').textContent = 'zone \u2264 ' + DETECT_CM + ' cm';
+const stateColor = {'SEARCHING':'#22c55e','TARGET DETECTED':'#3b82f6','SIMULATED EVENT':'#ef4444'};
+
+function log(msg){
+  const d = document.createElement('div');
+  d.textContent = new Date().toLocaleTimeString() + '  ' + msg;
+  $('log').prepend(d);
+  while ($('log').children.length > 60) $('log').lastChild.remove();
+}
+
+// Linear regression over recent valid samples -> slope (cm/s) and RMS residual
+function fit(pts){
+  const n = pts.length, t0 = pts[0].t;
+  let sx=0, sy=0, sxx=0, sxy=0;
+  for (const p of pts){ const x=(p.t-t0)/1000; sx+=x; sy+=p.d; sxx+=x*x; sxy+=x*p.d; }
+  const den = n*sxx - sx*sx;
+  if (den === 0) return null;
+  const m = (n*sxy - sx*sy)/den, b = (sy - m*sx)/n;
+  let ss = 0;
+  for (const p of pts){ const e = p.d - (b + m*(p.t-t0)/1000); ss += e*e; }
+  return {slope:m, rms:Math.sqrt(ss/n)};
+}
+
+// Buzzer sound (browser-generated, not the hardware buzzer). Audio must be unlocked by a click.
+let actx = null, soundOn = true;
+function audioInit(){
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) {}
+}
+function beep(ms){
+  if (!soundOn || !actx || actx.state !== 'running') return;
+  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime, e = t + ms/1000;
+  o.type = 'square'; o.frequency.value = 880;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.15, t + 0.01);
+  g.gain.setValueAtTime(0.15, e - 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, e);
+  o.connect(g); g.connect(actx.destination);
+  o.start(t); o.stop(e + 0.02);
+}
+$('soundBtn').addEventListener('click', () => {
+  audioInit(); soundOn = !soundOn;
+  $('soundBtn').innerHTML = soundOn ? '&#128266; Sound: On' : '&#128263; Sound: Off';
+  if (soundOn) beep(80);
+});
+
+function lamp(id, on){ $(id).classList.toggle('on', on); }
+// Mirrors main.cpp: green on SEARCHING; blue stays on from detection; red flashes 5x (150 ms on/off) during the event
+function ledSync(st){
+  clearInterval(flashTimer);
+  lamp('lG', st === 'SEARCHING');
+  lamp('lB', st === 'TARGET DETECTED' || st === 'SIMULATED EVENT');
+  lamp('lR', false); $('evt').classList.remove('fire');
+  if (st === 'SIMULATED EVENT'){
+    let n = 0;
+    const set = on => { lamp('lR', on); $('evt').classList.toggle('fire', on); if (on) beep(150); };
+    set(true);
+    flashTimer = setInterval(() => { n++; if (n >= 10){ clearInterval(flashTimer); set(false); return; } set(n % 2 === 0); }, 150);
+  }
+}
+
+// Put every readout back to its idle look
+function resetUI(){
+  ledSync('');
+  hist.length = 0; streak = 0; lastRx = 0; prevState = ''; rxTimes = []; evtCount = 0;
+  $('state').textContent = 'OFFLINE'; $('state').style.color = '#7c8db0';
+  $('det').textContent = '--'; $('det').style.color = '';
+  $('dist').innerHTML = '-- <small>cm</small>';
+  $('dot').style.opacity = .15; $('dot').style.left = '0';
+  $('dir').textContent = '--'; $('dir').style.color = '';
+  $('spd').innerHTML = '-- <small>cm/s</small>';
+  $('sens').textContent = 'OFFLINE'; $('sens').style.color = '#7c8db0';
+  $('rate').textContent = '-- Hz';
+  $('conf').textContent = '--'; $('confBar').style.width = '0';
+  $('trk').textContent = '--'; $('trk').style.color = '';
+  $('evtv').textContent = 'IDLE'; $('evtv').style.color = '';
+  $('evtc').textContent = 'count: 0';
+  draw();
+}
+
+function setMode(m){
+  mode = m;
+  $('link').className = m === 'serial' ? 'on' : m === 'demo' ? 'demo' : '';
+  $('linkTxt').textContent = m === 'serial' ? 'CONNECTED' : m === 'demo' ? 'DEMO MODE' : 'DISCONNECTED';
+  $('demoBanner').hidden = m !== 'demo';
+  const demoLabel = m === 'demo' ? '&#9632; Stop Demo' : '&#9654; Start Demo';
+  $('demoBtn').innerHTML = demoLabel;
+  $('floatDemo').innerHTML = demoLabel;
+  $('floatDemo').style.display = m === 'serial' ? 'none' : '';
+  $('demoBtn').disabled = m === 'serial';
+  $('connectBtn').style.display = m === 'serial' ? 'none' : '';
+  $('disconnectBtn').style.display = m === 'serial' ? '' : 'none';
+  $('disconnectBtn').disabled = false;
+}
+
+function onData(o){
+  const now = performance.now();
+  lastRx = now;
+  rxTimes.push(now); rxTimes = rxTimes.filter(t => now - t < 3000);
+
+  // State
+  if (typeof o.state === 'string'){
+    $('state').textContent = o.state;
+    $('state').style.color = stateColor[o.state] || '#38bdf8';
+    const detected = o.state === 'TARGET DETECTED' || o.state === 'SIMULATED EVENT';
+    $('det').textContent = detected ? 'YES' : 'NO';
+    $('det').style.color = detected ? '#3b82f6' : '#22c55e';
+    const ev = o.state === 'SIMULATED EVENT';
+    $('evtv').textContent = ev ? 'TRIGGERED' : 'IDLE';
+    $('evtv').style.color = ev ? '#ef4444' : '';
+    if (o.state !== prevState){
+      if (ev){ evtCount++; $('evtc').textContent = 'count: ' + evtCount; }
+      log('State -> ' + o.state);
+      ledSync(o.state);
+      prevState = o.state;
+    }
+  }
+
+  // Distance (negative or missing = no echo)
+  const d = (typeof o.distance === 'number' && o.distance >= 0) ? o.distance : null;
+  streak = d === null ? 0 : streak + 1;
+  $('dist').innerHTML = d === null ? '-- <small>cm</small>' : d.toFixed(1) + ' <small>cm</small>';
+  const dot = $('dot');
+  if (d === null) dot.style.opacity = .15;
+  else { dot.style.opacity = 1; dot.style.left = 'calc(' + Math.min(d,SCALE_CM)/SCALE_CM*100 + '% - 5px)'; }
+
+  // Sensor A
+  $('sens').textContent = d === null ? 'NO ECHO' : 'ONLINE';
+  $('sens').style.color = d === null ? '#f59e0b' : '#22c55e';
+  $('rate').textContent = (rxTimes.length > 1 ? ((rxTimes.length-1)/((now-rxTimes[0])/1000)).toFixed(1) : '--') + ' Hz';
+
+  // Tracking
+  const trk = streak === 0 ? 'NO TARGET' : streak < 3 ? 'ACQUIRING' : 'TRACKING';
+  $('trk').textContent = trk;
+  $('trk').style.color = trk === 'TRACKING' ? '#22c55e' : trk === 'ACQUIRING' ? '#f59e0b' : '#7c8db0';
+
+  // Speed / direction / confidence
+  hist.push({t:now, d, v:null});
+  const recent = hist.filter(p => now - p.t < 1500 && p.d !== null);
+  let v = null;
+  if (recent.length >= 3){
+    const f = fit(recent);
+    if (f){
+      v = -f.slope;                                   // + = approaching
+      const last12 = hist.slice(-12);
+      const validRatio = last12.filter(p => p.d !== null).length / last12.length;
+      const conf = Math.round(validRatio * (1 - Math.min(1, f.rms/5)) * 100);
+      $('conf').textContent = conf + '%';
+      $('confBar').style.width = conf + '%';
+    }
+  }
+  if (v === null){
+    $('conf').textContent = '--'; $('confBar').style.width = '0';
+    $('dir').textContent = '--'; $('dir').style.color = '';
+    $('spd').innerHTML = '-- <small>cm/s</small>';
+  } else {
+    const dir = v > 3 ? 'APPROACHING' : v < -3 ? 'RECEDING' : 'STATIONARY';
+    $('dir').textContent = dir;
+    $('dir').style.color = dir === 'APPROACHING' ? '#f59e0b' : dir === 'RECEDING' ? '#22c55e' : '#38bdf8';
+    $('spd').innerHTML = Math.abs(v).toFixed(1) + ' <small>cm/s</small>';
+  }
+  hist[hist.length-1].v = v;
+  while (hist.length && now - hist[0].t > WINDOW_MS) hist.shift();
+  draw();
+}
+
+function chart(cv, key, min, max, refLine, color, refColor){
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr;
+  const g = cv.getContext('2d'); g.scale(dpr,dpr);
+  const pad = 30, now = performance.now();
+  const X = t => pad + (1 - (now - t)/WINDOW_MS) * (W - pad - 6);
+  const Y = y => H - 16 - (Math.max(min,Math.min(max,y)) - min)/(max-min) * (H - 26);
+  g.font = '10px Segoe UI'; g.fillStyle = '#55668a'; g.strokeStyle = '#16213a'; g.lineWidth = 1;
+  for (let i = 0; i <= 4; i++){
+    const val = min + (max-min)*i/4, y = Y(val);
+    g.beginPath(); g.moveTo(pad,y); g.lineTo(W-6,y); g.stroke();
+    g.fillText(Math.round(val), 2, y+3);
+  }
+  g.strokeStyle = refColor; g.setLineDash([5,4]);
+  g.beginPath(); g.moveTo(pad,Y(refLine)); g.lineTo(W-6,Y(refLine)); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = color; g.lineWidth = 2; g.lineJoin = 'round';
+  g.shadowColor = color; g.shadowBlur = 6;
+  let open = false; g.beginPath();
+  for (const p of hist){
+    if (p[key] === null){ open = false; continue; }
+    open ? g.lineTo(X(p.t),Y(p[key])) : g.moveTo(X(p.t),Y(p[key]));
+    open = true;
+  }
+  g.stroke();
+}
+function draw(){
+  chart($('c1'), 'd', 0, 100, DETECT_CM, '#38bdf8', '#3b82f6');
+  chart($('c2'), 'v', -60, 60, 0, '#22c55e', '#475569');
+}
+window.addEventListener('resize', draw);
+
+// ---------- Demo mode: plays the same messages the firmware would send ----------
+function demoTick(){
+  const D = demo, jit = () => (Math.random() - .5) * 0.8;
+  let d = null;
+  switch (D.phase){
+    case 'away':                                   // object out of range -> no echo
+      if (--D.n <= 0){ D.phase = 'approach'; D.d = 100; }
+      break;
+    case 'approach':                               // ~12-22 cm/s toward the sensor
+      D.d -= 3 + Math.random() * 2.5; d = D.d + jit();
+      D.hits = d <= DETECT_CM ? D.hits + 1 : 0;
+      if (D.hits >= 3){ D.phase = 'detect'; D.n = 4; D.state = 'TARGET DETECTED'; D.hits = 0; }
+      break;
+    case 'detect':                                 // 1 s hold
+      d = D.d + jit();
+      if (--D.n <= 0){ D.phase = 'event'; D.n = 6; D.state = 'SIMULATED EVENT'; }
+      break;
+    case 'event':                                  // 1.5 s of red flashing
+      d = D.d + jit();
+      if (--D.n <= 0){ D.phase = 'after'; D.n = 6; }
+      break;
+    case 'after':                                  // 1.5 s hold, then auto-reset
+      d = D.d + jit();
+      if (--D.n <= 0){ D.phase = 'retreat'; D.state = 'SEARCHING'; }
+      break;
+    case 'retreat':                                // object moves away
+      D.d += 3 + Math.random() * 2.5; d = D.d + jit();
+      if (D.d >= 100){ D.phase = 'away'; D.n = 4; }
+      break;
+  }
+  onData({state: D.state, distance: d === null ? -1 : Math.max(0.5, +d.toFixed(1))});
+}
+function startDemo(){
+  resetUI(); setMode('demo');
+  log('Demo started (simulated data)');
+  demo = {phase:'away', n:3, d:100, hits:0, state:'SEARCHING'};
+  demoTick();
+  demoTimer = setInterval(demoTick, 250);
+}
+function stopDemo(){
+  if (mode !== 'demo') return;
+  clearInterval(demoTimer); demoTimer = null;
+  resetUI(); setMode('idle');
+  log('Demo stopped');
+}
+const toggleDemo = () => { audioInit(); mode === 'demo' ? stopDemo() : startDemo(); };
+$('demoBtn').addEventListener('click', toggleDemo);
+$('floatDemo').addEventListener('click', toggleDemo);
+
+// ---------- Real hardware over Web Serial ----------
+if (!('serial' in navigator)){
+  $('connectBtn').disabled = true;
+  $('connectBtn').textContent = 'Serial: Chrome/Edge only';
+  $('connectBtn').title = 'Web Serial needs desktop Chrome or Edge (over HTTPS). Demo mode works in any browser.';
+}
+
+// Mark sensor offline if serial data stops (firmware is silent for ~4 s during a demo sequence)
+setInterval(() => {
+  if (mode !== 'serial' || !lastRx) return;
+  const lim = (!prevState || prevState === 'SEARCHING') ? 2000 : 6000;
+  if (performance.now() - lastRx > lim){
+    $('sens').textContent = 'OFFLINE'; $('sens').style.color = '#ef4444';
+    $('trk').textContent = 'NO TARGET'; streak = 0;
+  }
+}, 500);
+
+$('connectBtn').addEventListener('click', async () => {
+  audioInit();
+  let p;
+  try { p = await navigator.serial.requestPort(); }
+  catch (e){ if (e.name !== 'NotFoundError') alert('Could not select a serial port: ' + e.message); return; }
+  stopDemo();
+  try { await p.open({ baudRate: 115200 }); }
+  catch (e){ alert('Could not open the serial port: ' + e.message + '\n(Is it open in another program, such as a serial monitor?)'); return; }
+
+  port = p; resetUI(); setMode('serial'); log('Serial port connected');
+  const dec = new TextDecoderStream();
+  const piped = port.readable.pipeTo(dec.writable).catch(() => {});
+  reader = dec.readable.getReader();
+  let buf = '';
+  try {
+    while (true){
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += value;
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const line of lines){
+        const s = line.trim();
+        if (s.startsWith('{') && s.endsWith('}')){
+          let o = null;
+          try { o = JSON.parse(s); } catch (e) {}
+          if (o && typeof o === 'object') onData(o);
+        }
+      }
+    }
+  } catch (e){ log('Serial read stopped: ' + e.message); }
+
+  // Clean shutdown (Disconnect button, unplugged cable, or read error)
+  try { await reader.cancel(); } catch (e) {}
+  await piped;
+  try { await port.close(); } catch (e) {}
+  port = null; reader = null;
+  resetUI(); setMode('idle'); log('Serial port disconnected');
+});
+
+$('disconnectBtn').addEventListener('click', async () => {
+  $('disconnectBtn').disabled = true;
+  if (reader){ try { await reader.cancel(); } catch (e) {} }
+});
+
+resetUI();
+log('Ready. Press "Start Demo" for simulated data, or connect the device over serial.');
+</script>
+</body>
+</html>

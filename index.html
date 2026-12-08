@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADGM Electronics Demonstrator - Live Telemetry</title>
+<style>
+:root{
+  --bg:#070b16;
+  --bg-grad:radial-gradient(circle at 20% 0,#0f1c3a 0,#070b16 55%);
+  --card:#0f172a;
+  --card-end:#0b1223;
+  --card-shadow:0 6px 20px rgba(0,0,0,.35);
+  --line:#1e2a44;
+  --mut:#7c8db0;
+  --mut2:#55668a;
+  --txt:#e6edf9;
+  --cy:#38bdf8;
+  --gr:#22c55e;
+  --bl:#3b82f6;
+  --rd:#ef4444;
+  --am:#f59e0b;
+  --pu:#a78bfa;
+  --btn-bg:rgba(148,163,184,.09);
+  --btn-hover:rgba(148,163,184,.17);
+  --btn-border:#2b3a5a;
+  --btn-border-hover:#41557f;
+  --btn-txt:#c3cee4;
+  --demo-bg:rgba(139,120,220,.14);
+  --demo-hover:rgba(139,120,220,.26);
+  --demo-border:#4a4784;
+  --demo-border-hover:#6560b0;
+  --demo-txt:#d3cdf6;
+  --float-bg:rgba(32,29,68,.92);
+  --float-hover:rgba(52,47,104,.95);
+  --float-shadow:0 8px 28px rgba(0,0,0,.55);
+  --disc-bg:rgba(190,100,110,.10);
+  --disc-hover:rgba(190,100,110,.20);
+  --disc-border:#5f3a45;
+  --disc-border-hover:#85505c;
+  --disc-txt:#d9b3b9;
+  --banner-bg:rgba(124,58,237,.14);
+  --banner-border:#5b3fd1;
+  --banner-txt:#cdbfff;
+  --well-bg:#0a1020;
+  --lamp-off:#1a2440;
+  --lamp-dot-off:#475569;
+  --arrow:#3b4a6b;
+  --log-line:#111a2e;
+  --pill-bg:rgba(167,139,250,.14);
+  --pill-border:rgba(167,139,250,.35);
+  --pill-txt:#c4b5fd;
+  --sel-bg:#0f172a;
+  --chart-grid:#16213a;
+  --chart-text:#6c7fa3;
+  --sim-bg:#070d1d;
+  --sim-bg2:#0d1833;
+  --sim-grid:rgba(56,189,248,.08);
+  --sim-axis:rgba(124,141,176,.35);
+  --sim-text:#94a3b8;
+  --sim-hud-bg:rgba(15,23,42,.80);
+  --sim-drone:#cbd5e1;
+  --sim-drone-stroke:#38bdf8;
+  --sim-launcher:#334155;
+  --sim-launcher-edge:#64748b;
+  --status-ok-bg:rgba(34,197,94,.14);
+  --status-ok-txt:#4ade80;
+  --status-warn-bg:rgba(245,158,11,.16);
+  --status-warn-txt:#fbbf24;
+  --status-crit-bg:rgba(239,68,68,.18);
+  --status-crit-txt:#f87171;
+  --status-off-bg:rgba(124,141,176,.12);
+  --status-off-txt:#7c8db0;
+}
+
+[data-theme="light"]{
+  --bg:#f1f5f9;
+  --bg-grad:radial-gradient(circle at 20% 0,#e2e8f0 0,#f8fafc 58%);
+  --card:#ffffff;
+  --card-end:#f8fafc;
+  --card-shadow:0 4px 16px rgba(15,23,42,.07);
+  --line:#cbd5e1;
+  --mut:#475569;
+  --mut2:#64748b;
+  --txt:#0f172a;
+  --cy:#0284c7;
+  --gr:#16a34a;
+  --bl:#2563eb;
+  --rd:#dc2626;
+  --am:#d97706;
+  --pu:#7c3aed;
+  --btn-bg:#ffffff;
+  --btn-hover:#f1f5f9;
+  --btn-border:#cbd5e1;
+  --btn-border-hover:#94a3b8;
+  --btn-txt:#1e293b;
+  --demo-bg:#ede9fe;
+  --demo-hover:#ddd6fe;
+  --demo-border:#a78bfa;
+  --demo-border-hover:#7c3aed;
+  --demo-txt:#5b21b6;
+  --float-bg:rgba(237,233,254,.96);
+  --float-hover:#ddd6fe;
+  --float-shadow:0 8px 24px rgba(15,23,42,.16);
+  --disc-bg:#fee2e2;
+  --disc-hover:#fecaca;
+  --disc-border:#fca5a5;
+  --disc-border-hover:#ef4444;
+  --disc-txt:#991b1b;
+  --banner-bg:#ede9fe;
+  --banner-border:#8b5cf6;
+  --banner-txt:#4c1d95;
+  --well-bg:#e2e8f0;
+  --lamp-off:#cbd5e1;
+  --lamp-dot-off:#94a3b8;
+  --arrow:#94a3b8;
+  --log-line:#e2e8f0;
+  --pill-bg:#f3e8ff;
+  --pill-border:#c084fc;
+  --pill-txt:#6b21a8;
+  --sel-bg:#ffffff;
+  --chart-grid:#e2e8f0;
+  --chart-text:#475569;
+  --sim-bg:#f1f5f9;
+  --sim-bg2:#e2e8f0;
+  --sim-grid:rgba(15,23,42,.06);
+  --sim-axis:rgba(71,85,105,.45);
+  --sim-text:#334155;
+  --sim-hud-bg:rgba(255,255,255,.90);
+  --sim-drone:#1e293b;
+  --sim-drone-stroke:#0284c7;
+  --sim-launcher:#475569;
+  --sim-launcher-edge:#1e293b;
+  --status-ok-bg:#dcfce7;
+  --status-ok-txt:#15803d;
+  --status-warn-bg:#fef3c7;
+  --status-warn-txt:#b45309;
+  --status-crit-bg:#fee2e2;
+  --status-crit-txt:#b91c1c;
+  --status-off-bg:#e2e8f0;
+  --status-off-txt:#475569;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Segoe UI,Arial,sans-serif;
+  background:var(--bg-grad);
+  background-color:var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  padding:20px 20px 84px;
+  transition:background-color .2s,color .2s;
+}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1200px;margin:0 auto 14px}
+h1{margin:0;font-size:20px;letter-spacing:2px;text-transform:uppercase}
+h1 small{display:block;font-size:11px;color:var(--mut);letter-spacing:1px;margin-top:4px}
+.right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#link{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-right:2px}
+#link i{width:9px;height:9px;border-radius:50%;background:var(--lamp-dot-off)}
+#link.on i{background:var(--gr);box-shadow:0 0 8px var(--gr)}
+#link.demo i{background:var(--pu);box-shadow:0 0 8px var(--pu)}
+
+button,select{
+  font-family:inherit;
+  font-size:13px;
+  font-weight:600;
+  border:1px solid var(--btn-border);
+  border-radius:8px;
+  background:var(--btn-bg);
+  color:var(--btn-txt);
+  transition:background .15s,border-color .15s,color .15s;
+}
+button{padding:9px 14px;cursor:pointer}
+button:hover:not(:disabled){background:var(--btn-hover);border-color:var(--btn-border-hover);color:var(--txt)}
+button:disabled{opacity:.4;cursor:not-allowed}
+
+.zone-ctl{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 8px 4px 10px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--mut);
+  border:1px solid var(--btn-border);
+  border-radius:8px;
+  background:var(--btn-bg);
+}
+.zone-ctl select{
+  border:none;
+  background:var(--sel-bg);
+  color:var(--txt);
+  padding:4px 6px;
+  border-radius:6px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+#demoBtn,#floatDemo{background:var(--demo-bg);border-color:var(--demo-border);color:var(--demo-txt)}
+#demoBtn:hover:not(:disabled),#floatDemo:hover:not(:disabled){background:var(--demo-hover);border-color:var(--demo-border-hover);color:var(--txt)}
+#disconnectBtn{background:var(--disc-bg);border-color:var(--disc-border);color:var(--disc-txt)}
+#disconnectBtn:hover:not(:disabled){background:var(--disc-hover);border-color:var(--disc-border-hover);color:var(--txt)}
+#floatDemo{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;padding:12px 28px;border-radius:999px;font-size:14px;background:var(--float-bg);backdrop-filter:blur(8px);box-shadow:var(--float-shadow)}
+#floatDemo:hover:not(:disabled){background:var(--float-hover)}
+#demoBanner{max-width:1200px;margin:0 auto 14px;padding:9px 14px;border:1px solid var(--banner-border);background:var(--banner-bg);color:var(--banner-txt);border-radius:10px;font-size:12px;letter-spacing:1px;text-align:center;font-weight:600}
+#demoBanner[hidden]{display:none}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;max-width:1200px;margin:0 auto 14px}
+.s12{grid-column:span 12}.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .s2,.s3,.s4{grid-column:span 1}
+  .s6,.s12{grid-column:span 2}
+}
+@media(max-width:520px){
+  body{padding:14px 12px 84px}
+  .grid{grid-template-columns:1fr}
+  .s2,.s3,.s4,.s6,.s12{grid-column:span 1}
+}
+
+.card{
+  background:linear-gradient(160deg,var(--card),var(--card-end));
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  box-shadow:var(--card-shadow);
+  transition:background .2s,border-color .2s,box-shadow .2s;
+  min-width:0;
+}
+.card h2{margin:0 0 10px;font-size:11px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.card-head h2{margin:0}
+.card-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.sim-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.9px;
+  background:var(--pill-bg);
+  border:1px solid var(--pill-border);
+  color:var(--pill-txt);
+  text-transform:uppercase;
+}
+.mini-sel-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  color:var(--mut);
+  font-weight:600;
+}
+.mini-sel{
+  padding:3px 7px;
+  font-size:11px;
+  border-radius:6px;
+  background:var(--sel-bg);
+  color:var(--txt);
+  border:1px solid var(--btn-border);
+  cursor:pointer;
+}
+.mini-btn{
+  padding:4px 10px;
+  font-size:11px;
+  border-radius:6px;
+}
+
+.v{font-size:24px;font-weight:700;color:var(--cy);transition:color .25s}
+.v small{font-size:13px;color:var(--mut);font-weight:400}
+.sub{font-size:11px;color:var(--mut);margin-top:6px;min-height:14px}
+#dir{font-size:18px;line-height:29px}
+.sm{padding:12px 14px}.sm h2{margin-bottom:6px}.sm .v{font-size:18px}
+.big{display:flex;flex-direction:column;justify-content:center}.big .v{font-size:40px;letter-spacing:2px}.big .sub{font-size:13px}
+@media(max-width:1100px){.big .v{font-size:32px}}
+
+#evt{transition:border-color .08s,box-shadow .08s}
+#evt.fire{border-color:var(--rd);box-shadow:0 0 28px rgba(239,68,68,.50)}
+#evtv{color:var(--mut)}
+
+.bar{position:relative;height:14px;background:var(--well-bg);border:1px solid var(--line);border-radius:7px;margin-top:10px;overflow:hidden}
+.bar .zone{position:absolute;left:0;top:0;bottom:0;background:rgba(59,130,246,.22);border-right:2px dashed var(--bl);transition:width .2s}
+.bar .dot{position:absolute;top:1px;width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);left:0;transition:left .2s,opacity .2s}
+.conf{height:8px;background:var(--well-bg);border-radius:4px;margin-top:10px;overflow:hidden}
+.conf div{height:100%;width:0;background:linear-gradient(90deg,var(--rd),var(--am),var(--gr));transition:width .3s}
+
+.metrics-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.metric-main .v{font-size:30px}
+.metric-side{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.metric-side > div{display:flex;flex-direction:column;gap:3px}
+.mlabel{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);font-weight:600}
+.metric-side b{font-size:14px;color:var(--txt)}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.7px;
+  background:var(--status-off-bg);
+  color:var(--status-off-txt);
+}
+.status-pill.ok{background:var(--status-ok-bg);color:var(--status-ok-txt)}
+.status-pill.warn{background:var(--status-warn-bg);color:var(--status-warn-txt)}
+.status-pill.crit{background:var(--status-crit-bg);color:var(--status-crit-txt)}
+
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1200px;margin:0 auto 14px}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+canvas{width:100%;height:190px;display:block}
+#simCanvas{width:100%;height:240px;display:block;border-radius:8px;border:1px solid var(--line)}
+@media(max-width:640px){#simCanvas{height:200px}}
+
+.flow{display:flex;align-items:center;justify-content:space-around;gap:14px;flex-wrap:wrap}
+.flow em{color:var(--arrow);font-style:normal;font-size:22px}
+.lamp{display:flex;align-items:center;gap:12px}
+.lamp i{width:28px;height:28px;border-radius:50%;background:var(--lamp-off);border:1px solid var(--line);transition:background .08s,box-shadow .08s}
+.lamp b{display:block;font-size:13px;letter-spacing:1px;color:var(--mut)}
+.lamp span{font-size:11px;color:var(--mut2)}
+.lamp.on b{color:var(--txt)}
+.lamp.on i{background:var(--c);box-shadow:0 0 20px var(--c),0 0 6px var(--c)}
+#lG{--c:#22c55e}#lB{--c:#3b82f6}#lR{--c:#ef4444}
+
+#log{font:12px Consolas,monospace;color:var(--mut);max-height:150px;overflow:auto}
+#log div{padding:4px 0;border-bottom:1px solid var(--log-line)}
+footer{max-width:1200px;margin:14px auto 0;font-size:11px;color:var(--mut2);line-height:1.55}
+</style>
+</head>
+<body>
+<header>
+  <h1>ADGM Electronics Demonstrator<small>Live telemetry &middot; low-voltage tabletop proof-of-concept</small></h1>
+  <div class="right">
+    <span id="link"><i></i><span id="linkTxt">DISCONNECTED</span></span>
+    <label class="zone-ctl" title="Detection threshold synced with firmware">
+      Zone:
+      <select id="zoneSel">
+        <option value="25" selected>25 cm</option>
+        <option value="50">50 cm</option>
+      </select>
+    </label>
+    <button id="themeBtn" type="button">&#9728; Light</button>
+    <button id="soundBtn" type="button">&#128266; Sound: On</button>
+    <button id="demoBtn" type="button">&#9654; Start Demo</button>
+    <button id="connectBtn" type="button">Connect Serial Port</button>
+    <button id="disconnectBtn" type="button" style="display:none">Disconnect Serial</button>
+  </div>
+</header>
+<div id="demoBanner" hidden>DEMO MODE &middot; SIMULATED DATA &middot; NO HARDWARE CONNECTED</div>
+
+<div class="grid">
+  <div class="card s12">
+    <h2>Hardware LEDs &middot; mirrored on screen</h2>
+    <div class="flow">
+      <div class="lamp" id="lG"><i></i><div><b>SEARCHING</b><span>Green &middot; steady</span></div></div><em>&rarr;</em>
+      <div class="lamp" id="lB"><i></i><div><b>TARGET DETECTED</b><span>Blue &middot; steady</span></div></div><em>&rarr;</em>
+      <div class="lamp" id="lR"><i></i><div><b>SIMULATED EVENT</b><span>Red &middot; flashing</span></div></div><em>&#8635; auto-reset</em>
+    </div>
+  </div>
+
+  <div class="card s12">
+    <div class="card-head">
+      <h2>Tactical Intercept Simulation (Live Synced)</h2>
+      <div class="card-tools">
+        <span class="sim-pill">2D RADAR &amp; BLAST MODEL</span>
+      </div>
+    </div>
+    <canvas id="simCanvas"></canvas>
+  </div>
+
+  <div class="card s3"><h2>System State</h2><div class="v" id="state">OFFLINE</div><div class="sub">from firmware</div></div>
+  <div class="card s2"><h2>Target Detected</h2><div class="v" id="det">--</div><div class="sub" id="zoneTxt">zone &le; 25 cm</div></div>
+  <div class="card s3"><h2>Distance</h2><div class="v" id="dist">-- <small>cm</small></div>
+    <div class="bar"><div class="zone" id="zone"></div><div class="dot" id="dot"></div></div><div class="sub">0 &ndash; 100 cm scale</div></div>
+  <div class="card s2"><h2>Movement</h2><div class="v" id="dir">--</div><div class="sub">derived on laptop</div></div>
+  <div class="card s2"><h2>Est. Speed</h2><div class="v" id="spd">-- <small>cm/s</small></div><div class="sub">derived on laptop</div></div>
+
+  <div class="card s2 sm"><h2>Sensor A</h2><div class="v" id="sens">OFFLINE</div><div class="sub" id="rate">-- Hz</div></div>
+  <div class="card s2"><h2>Confidence</h2><div class="v" id="conf">--</div><div class="conf"><div id="confBar"></div></div></div>
+  <div class="card s2"><h2>Tracking</h2><div class="v" id="trk">--</div><div class="sub">consecutive valid reads</div></div>
+  <div class="card s6 big" id="evt"><h2>Simulated Event</h2><div class="v" id="evtv">IDLE</div><div class="sub" id="evtc">count: 0</div></div>
+
+  <div class="card s6">
+    <div class="card-head">
+      <h2>Temperature Analysis</h2>
+      <div class="card-tools"><span class="sim-pill">SIMULATED</span></div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-main">
+        <div class="v" id="tempVal">-- <small>&deg;C</small></div>
+        <div class="sub">board &amp; driver thermal model</div>
+      </div>
+      <div class="metric-side">
+        <div><span class="mlabel">Peak Temp</span><b id="tempPeak">-- &deg;C</b></div>
+        <div><span class="mlabel">Thermal Status</span><span class="status-pill" id="tempStatus">OFFLINE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card s6">
+    <div class="card-head">
+      <h2>Current Analysis &amp; Power</h2>
+      <div class="card-tools">
+        <label class="mini-sel-wrap" title="Synthetic telemetry filtering preset">
+          Model:
+          <select id="simFilter" class="mini-sel">
+            <option value="smooth" selected>Smooth (LPF)</option>
+            <option value="deterministic">Deterministic</option>
+            <option value="dynamic">Dynamic</option>
+          </select>
+        </label>
+        <span class="sim-pill">SIMULATED</span>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-main">
+        <div class="v" id="currVal">-- <small>mA</small></div>
+        <div class="sub" id="currAmp">5.0 V rail model</div>
+      </div>
+      <div class="metric-side">
+        <div><span class="mlabel">Peak Current</span><b id="currPeak">-- mA</b></div>
+        <div><span class="mlabel">Est. Power (5V)</span><b id="pwrVal">-- W</b></div>
+        <div><span class="mlabel">Load Status</span><span class="status-pill" id="currStatus">OFFLINE</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="charts">
+  <div class="card"><h2>Distance (cm) &middot; last 30 s</h2><canvas id="c1"></canvas></div>
+  <div class="card"><h2>Speed (cm/s, + = approaching) &middot; last 30 s</h2><canvas id="c2"></canvas></div>
+  <div class="card">
+    <div class="card-head"><h2>Temperature (&deg;C) &middot; last 30 s</h2><span class="sim-pill">SIMULATED</span></div>
+    <canvas id="c3"></canvas>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Current (mA) &middot; last 30 s</h2><span class="sim-pill">SIMULATED</span></div>
+    <canvas id="c4"></canvas>
+  </div>
+</div>
+
+<div class="card" style="max-width:1200px;margin:0 auto">
+  <div class="card-head">
+    <h2>Event Log</h2>
+    <button id="clearLogBtn" class="mini-btn" type="button">Clear Log</button>
+  </div>
+  <div id="log"></div>
+</div>
+
+<footer>
+  With hardware connected over Web Serial (115200 baud), the ESP32 sends only <b>state</b> and <b>distance</b>. Movement, speed, confidence, tracking, temperature, current/power, and the 2D tactical intercept canvas are browser-side analytical or simulated models (not physical temperature/current sensor readings). The LED strip mirrors the firmware state messages, Demo mode plays a simulated approach cycle with no hardware, and the alarm sound is generated in the browser alongside the red event flashes.
+</footer>
+
+<button id="floatDemo" type="button">&#9654; Start Demo</button>
+
+<script>
+let DETECT_CM = 25;        // default synced with src/main.cpp (25.0 cm)
+let CLEAR_CM  = DETECT_CM + 5;
+const SCALE_CM  = 100;     // display scale for proximity bar & simulation
+const WINDOW_MS = 30000;   // graph window
+const $ = id => document.getElementById(id);
+
+const hist = [];           // {t, d (null if no echo), v (null if unknown)}
+const simHist = [];        // {t, temp, curr}
+let mode = 'idle';         // 'idle' | 'demo' | 'serial'
+let streak = 0, lastRx = 0, evtCount = 0, prevState = '', rxTimes = [];
+let flashTimer = null, demoTimer = null, simTickTimer = null, demo = null;
+let port = null, reader = null;
+
+// Simulated thermal & electrical state
+let simTemp = 30.6, simCurr = 176, peakTemp = null, peakCurr = null;
+let lastSimUpdate = 0, simPhase = 0;
+let activeEvtLog = null, evtPeakTemp = 0, evtPeakCurr = 0, evtDistCm = null;
+
+// 2D Tactical simulation state
+const simViz = {
+  droneCm: 92,
+  targetCm: 92,
+  hasTarget: false,
+  state: 'OFFLINE',
+  lastTs: 0,
+  proj: null,       // {active, startTs, startCm, targetCm, duration}
+  particles: [],
+  shockwaves: [],
+  flashAlpha: 0
+};
+
+function cssVar(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+// ---------- Theme Persistence ----------
+function applyTheme(theme){
+  const light = theme === 'light';
+  document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+  $('themeBtn').innerHTML = light ? '&#127769; Dark' : '&#9728; Light';
+  try { localStorage.setItem('adgm_theme', light ? 'light' : 'dark'); } catch (e) {}
+  draw();
+  drawSim(performance.now());
+}
+(function initTheme(){
+  let saved = 'dark';
+  try { saved = localStorage.getItem('adgm_theme') || 'dark'; } catch (e) {}
+  applyTheme(saved);
+})();
+$('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+});
+
+// ---------- Zone Threshold Sync ----------
+function applyZone(cm){
+  DETECT_CM = cm;
+  CLEAR_CM = DETECT_CM + 5;
+  $('zone').style.width = (DETECT_CM / SCALE_CM * 100) + '%';
+  $('zoneTxt').textContent = 'zone \u2264 ' + DETECT_CM + ' cm';
+  draw();
+  drawSim(performance.now());
+}
+$('zoneSel').addEventListener('change', e => {
+  const cm = parseInt(e.target.value, 10) || 25;
+  applyZone(cm);
+  log('Zone threshold set to \u2264 ' + cm + ' cm (clear \u2265 ' + CLEAR_CM + ' cm)');
+});
+
+const stateColor = {'SEARCHING':'var(--gr)','TARGET DETECTED':'var(--bl)','SIMULATED EVENT':'var(--rd)'};
+
+function log(msg){
+  const d = document.createElement('div');
+  d.textContent = new Date().toLocaleTimeString() + '  ' + msg;
+  $('log').prepend(d);
+  while ($('log').children.length > 60) $('log').lastChild.remove();
+  return d;
+}
+$('clearLogBtn').addEventListener('click', () => {
+  $('log').innerHTML = '';
+  activeEvtLog = null;
+});
+
+// Linear regression over recent valid samples -> slope (cm/s) and RMS residual
+function fit(pts){
+  const n = pts.length, t0 = pts[0].t;
+  let sx=0, sy=0, sxx=0, sxy=0;
+  for (const p of pts){ const x=(p.t-t0)/1000; sx+=x; sy+=p.d; sxx+=x*x; sxy+=x*p.d; }
+  const den = n*sxx - sx*sx;
+  if (den === 0) return null;
+  const m = (n*sxy - sx*sy)/den, b = (sy - m*sx)/n;
+  let ss = 0;
+  for (const p of pts){ const e = p.d - (b + m*(p.t-t0)/1000); ss += e*e; }
+  return {slope:m, rms:Math.sqrt(ss/n)};
+}
+
+// Buzzer sound (browser-generated, not the hardware buzzer). Audio must be unlocked by a click.
+let actx = null, soundOn = true;
+function audioInit(){
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) {}
+}
+function beep(ms){
+  if (!soundOn || !actx || actx.state !== 'running') return;
+  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime, e = t + ms/1000;
+  o.type = 'square'; o.frequency.value = 880;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.15, t + 0.01);
+  g.gain.setValueAtTime(0.15, e - 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, e);
+  o.connect(g); g.connect(actx.destination);
+  o.start(t); o.stop(e + 0.02);
+}
+$('soundBtn').addEventListener('click', () => {
+  audioInit(); soundOn = !soundOn;
+  $('soundBtn').innerHTML = soundOn ? '&#128266; Sound: On' : '&#128263; Sound: Off';
+  if (soundOn) beep(80);
+});
+
+function lamp(id, on){ $(id).classList.toggle('on', on); }
+// Mirrors main.cpp: green on SEARCHING; blue stays on from detection; red flashes 5x (150 ms on/off) during the event
+function ledSync(st){
+  clearInterval(flashTimer);
+  lamp('lG', st === 'SEARCHING');
+  lamp('lB', st === 'TARGET DETECTED' || st === 'SIMULATED EVENT');
+  lamp('lR', false); $('evt').classList.remove('fire');
+  if (st === 'SIMULATED EVENT'){
+    let n = 0;
+    const set = on => { lamp('lR', on); $('evt').classList.toggle('fire', on); if (on) beep(150); };
+    set(true);
+    flashTimer = setInterval(() => { n++; if (n >= 10){ clearInterval(flashTimer); set(false); return; } set(n % 2 === 0); }, 150);
+  }
+}
+
+// ---------- Simulated Temperature & Current Analysis ----------
+function setStatusPill(el, text, cls){
+  el.textContent = text;
+  el.className = 'status-pill' + (cls ? ' ' + cls : '');
+}
+
+function updateSimReadouts(){
+  if (mode === 'idle' || peakTemp === null || peakCurr === null){
+    $('tempVal').innerHTML = '-- <small>&deg;C</small>';
+    $('tempVal').style.color = 'var(--mut)';
+    $('tempPeak').textContent = '-- \u00b0C';
+    setStatusPill($('tempStatus'), 'OFFLINE', '');
+
+    $('currVal').innerHTML = '-- <small>mA</small>';
+    $('currVal').style.color = 'var(--mut)';
+    $('currAmp').textContent = '5.0 V rail model';
+    $('currPeak').textContent = '-- mA';
+    $('pwrVal').textContent = '-- W';
+    setStatusPill($('currStatus'), 'OFFLINE', '');
+    return;
+  }
+
+  $('tempVal').innerHTML = simTemp.toFixed(1) + ' <small>&deg;C</small>';
+  $('tempPeak').textContent = peakTemp.toFixed(1) + ' \u00b0C';
+  if (simTemp >= 45){
+    $('tempVal').style.color = 'var(--rd)';
+    setStatusPill($('tempStatus'), 'CRITICAL', 'crit');
+  } else if (simTemp >= 33){
+    $('tempVal').style.color = 'var(--am)';
+    setStatusPill($('tempStatus'), 'ELEVATED', 'warn');
+  } else {
+    $('tempVal').style.color = 'var(--gr)';
+    setStatusPill($('tempStatus'), 'NOMINAL', 'ok');
+  }
+
+  const mA = Math.round(simCurr);
+  const watts = (simCurr / 1000) * 5.0;
+  $('currVal').innerHTML = mA + ' <small>mA</small>';
+  $('currAmp').textContent = (simCurr / 1000).toFixed(2) + ' A @ 5.0 V';
+  $('currPeak').textContent = Math.round(peakCurr) + ' mA';
+  $('pwrVal').textContent = watts.toFixed(2) + ' W';
+  if (simCurr >= 500){
+    $('currVal').style.color = 'var(--rd)';
+    setStatusPill($('currStatus'), 'SURGE', 'crit');
+  } else if (simCurr >= 230){
+    $('currVal').style.color = 'var(--am)';
+    setStatusPill($('currStatus'), 'HIGH DRAW', 'warn');
+  } else {
+    $('currVal').style.color = 'var(--cy)';
+    setStatusPill($('currStatus'), 'NORMAL', 'ok');
+  }
+}
+
+function stepSimTelemetry(now, st){
+  if (mode === 'idle') return;
+  const dt = lastSimUpdate ? Math.min(0.5, Math.max(0.05, (now - lastSimUpdate) / 1000)) : 0.25;
+  lastSimUpdate = now;
+  simPhase += dt;
+
+  const filterMode = $('simFilter').value; // 'smooth' | 'deterministic' | 'dynamic'
+  const noiseScale = filterMode === 'deterministic' ? 0 : filterMode === 'dynamic' ? 1.45 : 0.75;
+  const lpfScale = filterMode === 'dynamic' ? 1.55 : 1.0;
+
+  // Deterministic micro-drift + subtle organic sensor noise
+  const tempDrift = Math.sin(simPhase * 0.55) * 0.12 + Math.cos(simPhase * 1.15) * 0.05
+                  + (Math.random() - 0.5) * 0.14 * noiseScale;
+  const currRipple = Math.sin(simPhase * 2.1) * 7 + Math.cos(simPhase * 4.7) * 4
+                   + (Math.random() - 0.5) * 14 * noiseScale;
+
+  let targetTemp = 30.7 + tempDrift;
+  let tauTemp = 4.2; // exponential cooling back toward baseline
+  let targetCurr = 176 + currRipple;
+  let tauCurr = 0.40;
+
+  if (st === 'TARGET DETECTED'){
+    targetTemp = 33.8 + tempDrift * 1.2;
+    tauTemp = 1.3;
+    targetCurr = 274 + currRipple * 1.4;
+    tauCurr = 0.22;
+  } else if (st === 'SIMULATED EVENT'){
+    targetTemp = 49.4 + tempDrift * 1.6;
+    tauTemp = 0.52;
+    // Pulse modulation to match red LED / actuator firing burst
+    const pulse = 0.5 + 0.5 * Math.sin(simPhase * 18);
+    targetCurr = 720 + pulse * 175 + currRipple * 1.8;
+    tauCurr = 0.12;
+  }
+
+  const aT = 1 - Math.exp(-(dt * lpfScale) / tauTemp);
+  const aC = 1 - Math.exp(-(dt * lpfScale) / tauCurr);
+  simTemp += (targetTemp - simTemp) * aT;
+  simCurr += (targetCurr - simCurr) * aC;
+
+  // Clamp to physically plausible ranges
+  simTemp = Math.max(26, Math.min(56, simTemp));
+  simCurr = Math.max(120, Math.min(980, simCurr));
+
+  if (peakTemp === null || simTemp > peakTemp) peakTemp = simTemp;
+  if (peakCurr === null || simCurr > peakCurr) peakCurr = simCurr;
+
+  if (st === 'SIMULATED EVENT'){
+    if (simTemp > evtPeakTemp) evtPeakTemp = simTemp;
+    if (simCurr > evtPeakCurr) evtPeakCurr = simCurr;
+    if (activeEvtLog){
+      const dTxt = evtDistCm === null ? '--' : evtDistCm.toFixed(1) + ' cm';
+      activeEvtLog.textContent = activeEvtLog._ts + '  SIMULATED EVENT #' + evtCount
+        + ' | Dist: ' + dTxt
+        + ' | Peak Curr: ' + Math.round(evtPeakCurr) + ' mA'
+        + ' | Peak Temp: ' + evtPeakTemp.toFixed(1) + ' \u00b0C';
+    }
+  }
+
+  simHist.push({t: now, temp: simTemp, curr: simCurr});
+  while (simHist.length && now - simHist[0].t > WINDOW_MS) simHist.shift();
+  updateSimReadouts();
+}
+
+// Put every readout back to its idle look
+function resetUI(){
+  ledSync('');
+  clearInterval(simTickTimer); simTickTimer = null;
+  hist.length = 0; simHist.length = 0;
+  streak = 0; lastRx = 0; prevState = ''; rxTimes = []; evtCount = 0;
+  simTemp = 30.6; simCurr = 176; peakTemp = null; peakCurr = null; lastSimUpdate = 0;
+  activeEvtLog = null; evtPeakTemp = 0; evtPeakCurr = 0; evtDistCm = null;
+
+  simViz.hasTarget = false;
+  simViz.state = 'OFFLINE';
+  simViz.proj = null;
+  simViz.particles.length = 0;
+  simViz.shockwaves.length = 0;
+  simViz.flashAlpha = 0;
+
+  $('state').textContent = 'OFFLINE'; $('state').style.color = 'var(--mut)';
+  $('det').textContent = '--'; $('det').style.color = '';
+  $('dist').innerHTML = '-- <small>cm</small>';
+  $('dot').style.opacity = .15; $('dot').style.left = '0';
+  $('dir').textContent = '--'; $('dir').style.color = '';
+  $('spd').innerHTML = '-- <small>cm/s</small>';
+  $('sens').textContent = 'OFFLINE'; $('sens').style.color = 'var(--mut)';
+  $('rate').textContent = '-- Hz';
+  $('conf').textContent = '--'; $('confBar').style.width = '0';
+  $('trk').textContent = '--'; $('trk').style.color = '';
+  $('evtv').textContent = 'IDLE'; $('evtv').style.color = '';
+  $('evtc').textContent = 'count: 0';
+  updateSimReadouts();
+  draw();
+  drawSim(performance.now());
+}
+
+function setMode(m){
+  mode = m;
+  $('link').className = m === 'serial' ? 'on' : m === 'demo' ? 'demo' : '';
+  $('linkTxt').textContent = m === 'serial' ? 'CONNECTED' : m === 'demo' ? 'DEMO MODE' : 'DISCONNECTED';
+  $('demoBanner').hidden = m !== 'demo';
+  const demoLabel = m === 'demo' ? '&#9632; Stop Demo' : '&#9654; Start Demo';
+  $('demoBtn').innerHTML = demoLabel;
+  $('floatDemo').innerHTML = demoLabel;
+  $('floatDemo').style.display = m === 'serial' ? 'none' : '';
+  $('demoBtn').disabled = m === 'serial';
+  $('connectBtn').style.display = m === 'serial' ? 'none' : '';
+  $('disconnectBtn').style.display = m === 'serial' ? '' : 'none';
+  $('disconnectBtn').disabled = false;
+
+  clearInterval(simTickTimer); simTickTimer = null;
+  if (m === 'serial' || m === 'demo'){
+    simTickTimer = setInterval(() => {
+      if (mode === 'idle') return;
+      // Keep simulated thermal/current curves updating smoothly even during the 4s silent hardware event
+      const now = performance.now();
+      if (now - lastSimUpdate >= 220){
+        stepSimTelemetry(now, prevState || 'SEARCHING');
+        draw();
+      }
+    }, 250);
+  }
+}
+
+function triggerInterceptAnimation(targetCm){
+  const now = performance.now();
+  const destCm = (typeof targetCm === 'number' && targetCm >= 0) ? Math.min(SCALE_CM, Math.max(4, targetCm)) : DETECT_CM * 0.7;
+  simViz.proj = {
+    active: true,
+    startTs: now,
+    startCm: 2,
+    targetCm: destCm,
+    duration: 185
+  };
+  simViz.flashAlpha = 0.85;
+}
+
+function spawnBlast(x, y){
+  const colors = ['#ef4444', '#f59e0b', '#fde047', '#38bdf8', '#ffffff'];
+  for (let i = 0; i < 30; i++){
+    const ang = (Math.PI * 2 * i / 30) + (Math.random() - 0.5) * 0.25;
+    const spd = 45 + Math.random() * 165;
+    simViz.particles.push({
+      x, y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      r: 2 + Math.random() * 3.5,
+      life: 1,
+      decay: 1.0 + Math.random() * 0.9,
+      color: colors[i % colors.length]
+    });
+  }
+  simViz.shockwaves.push({x, y, r: 4, maxR: 82, life: 1, color: '#ef4444'});
+  simViz.shockwaves.push({x, y, r: 2, maxR: 56, life: 1, color: '#f59e0b'});
+  simViz.shockwaves.push({x, y, r: 1, maxR: 34, life: 1, color: '#fde047'});
+}
+
+function onData(o){
+  const now = performance.now();
+  lastRx = now;
+  rxTimes.push(now); rxTimes = rxTimes.filter(t => now - t < 3000);
+
+  // Distance (negative or missing = no echo)
+  const d = (typeof o.distance === 'number' && o.distance >= 0) ? o.distance : null;
+  streak = d === null ? 0 : streak + 1;
+  $('dist').innerHTML = d === null ? '-- <small>cm</small>' : d.toFixed(1) + ' <small>cm</small>';
+  const dot = $('dot');
+  if (d === null) dot.style.opacity = .15;
+  else { dot.style.opacity = 1; dot.style.left = 'calc(' + Math.min(d,SCALE_CM)/SCALE_CM*100 + '% - 5px)'; }
+
+  // Update 2D simulation target
+  if (d !== null){
+    simViz.targetCm = Math.min(SCALE_CM, Math.max(0, d));
+    simViz.hasTarget = true;
+  } else {
+    simViz.hasTarget = false;
+  }
+
+  // State
+  if (typeof o.state === 'string'){
+    $('state').textContent = o.state;
+    $('state').style.color = stateColor[o.state] || 'var(--cy)';
+    const detected = o.state === 'TARGET DETECTED' || o.state === 'SIMULATED EVENT';
+    $('det').textContent = detected ? 'YES' : 'NO';
+    $('det').style.color = detected ? 'var(--bl)' : 'var(--gr)';
+    const ev = o.state === 'SIMULATED EVENT';
+    $('evtv').textContent = ev ? 'TRIGGERED' : 'IDLE';
+    $('evtv').style.color = ev ? 'var(--rd)' : '';
+    simViz.state = o.state;
+
+    if (o.state !== prevState){
+      if (ev){
+        evtCount++;
+        $('evtc').textContent = 'count: ' + evtCount;
+        evtDistCm = d;
+        evtPeakTemp = simTemp;
+        evtPeakCurr = simCurr;
+        stepSimTelemetry(now, o.state);
+        const dTxt = d === null ? '--' : d.toFixed(1) + ' cm';
+        const el = log('SIMULATED EVENT #' + evtCount + ' | Dist: ' + dTxt + ' | Peak Curr: ' + Math.round(evtPeakCurr) + ' mA | Peak Temp: ' + evtPeakTemp.toFixed(1) + ' \u00b0C');
+        el._ts = el.textContent.split('  ')[0];
+        activeEvtLog = el;
+        triggerInterceptAnimation(d !== null ? d : simViz.droneCm);
+      } else {
+        activeEvtLog = null;
+        if (o.state === 'SEARCHING'){
+          simViz.proj = null;
+        }
+        log('State -> ' + o.state);
+      }
+      ledSync(o.state);
+      prevState = o.state;
+    } else {
+      stepSimTelemetry(now, o.state);
+    }
+  } else {
+    stepSimTelemetry(now, prevState || 'SEARCHING');
+  }
+
+  // Sensor A
+  $('sens').textContent = d === null ? 'NO ECHO' : 'ONLINE';
+  $('sens').style.color = d === null ? 'var(--am)' : 'var(--gr)';
+  $('rate').textContent = (rxTimes.length > 1 ? ((rxTimes.length-1)/((now-rxTimes[0])/1000)).toFixed(1) : '--') + ' Hz';
+
+  // Tracking
+  const trk = streak === 0 ? 'NO TARGET' : streak < 3 ? 'ACQUIRING' : 'TRACKING';
+  $('trk').textContent = trk;
+  $('trk').style.color = trk === 'TRACKING' ? 'var(--gr)' : trk === 'ACQUIRING' ? 'var(--am)' : 'var(--mut)';
+
+  // Speed / direction / confidence
+  hist.push({t:now, d, v:null});
+  const recent = hist.filter(p => now - p.t < 1500 && p.d !== null);
+  let v = null;
+  if (recent.length >= 3){
+    const f = fit(recent);
+    if (f){
+      v = -f.slope;                                   // + = approaching
+      const last12 = hist.slice(-12);
+      const validRatio = last12.filter(p => p.d !== null).length / last12.length;
+      const conf = Math.round(validRatio * (1 - Math.min(1, f.rms/5)) * 100);
+      $('conf').textContent = conf + '%';
+      $('confBar').style.width = conf + '%';
+    }
+  }
+  if (v === null){
+    $('conf').textContent = '--'; $('confBar').style.width = '0';
+    $('dir').textContent = '--'; $('dir').style.color = '';
+    $('spd').innerHTML = '-- <small>cm/s</small>';
+  } else {
+    const dir = v > 3 ? 'APPROACHING' : v < -3 ? 'RECEDING' : 'STATIONARY';
+    $('dir').textContent = dir;
+    $('dir').style.color = dir === 'APPROACHING' ? 'var(--am)' : dir === 'RECEDING' ? 'var(--gr)' : 'var(--cy)';
+    $('spd').innerHTML = Math.abs(v).toFixed(1) + ' <small>cm/s</small>';
+  }
+  hist[hist.length-1].v = v;
+  while (hist.length && now - hist[0].t > WINDOW_MS) hist.shift();
+  draw();
+}
+
+// ---------- Rolling Charts (Theme-Aware) ----------
+function chart(cv, series, key, min, max, refLine, color, refColor, refLabel){
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const pad = 34, now = performance.now();
+  const X = t => pad + (1 - (now - t)/WINDOW_MS) * (W - pad - 8);
+  const Y = y => H - 16 - (Math.max(min, Math.min(max, y)) - min)/(max - min) * (H - 26);
+
+  const gridCol = cssVar('--chart-grid') || '#16213a';
+  const txtCol  = cssVar('--chart-text') || '#6c7fa3';
+
+  g.font = '10px Segoe UI, Arial, sans-serif';
+  g.fillStyle = txtCol;
+  g.strokeStyle = gridCol;
+  g.lineWidth = 1;
+
+  for (let i = 0; i <= 4; i++){
+    const val = min + (max - min) * i / 4, y = Y(val);
+    g.beginPath(); g.moveTo(pad, y); g.lineTo(W - 8, y); g.stroke();
+    g.fillText(Math.round(val), 2, y + 3);
+  }
+
+  // Dashed threshold line
+  const refY = Y(refLine);
+  g.strokeStyle = refColor;
+  g.setLineDash([5, 4]);
+  g.beginPath(); g.moveTo(pad, refY); g.lineTo(W - 8, refY); g.stroke();
+  g.setLineDash([]);
+  if (refLabel){
+    g.fillStyle = refColor;
+    g.fillText(refLabel, pad + 4, Math.max(10, refY - 4));
+  }
+
+  // Data curve
+  g.strokeStyle = color;
+  g.lineWidth = 2;
+  g.lineJoin = 'round';
+  g.shadowColor = color;
+  g.shadowBlur = document.documentElement.getAttribute('data-theme') === 'light' ? 2 : 6;
+  let open = false;
+  g.beginPath();
+  for (const p of series){
+    if (p[key] === null || p[key] === undefined){ open = false; continue; }
+    open ? g.lineTo(X(p.t), Y(p[key])) : g.moveTo(X(p.t), Y(p[key]));
+    open = true;
+  }
+  g.stroke();
+  g.shadowBlur = 0;
+}
+
+function draw(){
+  const cy = cssVar('--cy') || '#38bdf8';
+  const bl = cssVar('--bl') || '#3b82f6';
+  const gr = cssVar('--gr') || '#22c55e';
+  const am = cssVar('--am') || '#f59e0b';
+  const rd = cssVar('--rd') || '#ef4444';
+  const mut = cssVar('--mut2') || '#475569';
+  chart($('c1'), hist, 'd', 0, 100, DETECT_CM, cy, bl, 'Zone ' + DETECT_CM + ' cm');
+  chart($('c2'), hist, 'v', -60, 60, 0, gr, mut, '');
+  chart($('c3'), simHist, 'temp', 25, 58, 45, am, rd, 'Warn 45\u00b0C');
+  chart($('c4'), simHist, 'curr', 0, 1000, 500, cy, rd, 'Surge 500 mA');
+}
+window.addEventListener('resize', () => { draw(); drawSim(performance.now()); });
+
+// ---------- 2D Tactical Intercept Simulation Canvas ----------
+function drawDrone(g, x, y, t, alpha, st){
+  g.save();
+  g.globalAlpha = alpha;
+  const droneBody = cssVar('--sim-drone') || '#cbd5e1';
+  const droneEdge = cssVar('--sim-drone-stroke') || '#38bdf8';
+  const accent = st === 'SIMULATED EVENT' ? '#ef4444' : st === 'TARGET DETECTED' ? '#3b82f6' : '#22c55e';
+
+  // Landing skids
+  g.strokeStyle = droneBody;
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(x - 11, y + 6); g.lineTo(x - 14, y + 13); g.lineTo(x - 6, y + 13);
+  g.moveTo(x + 11, y + 6); g.lineTo(x + 14, y + 13); g.lineTo(x + 6, y + 13);
+  g.stroke();
+
+  // Rotor arms
+  g.lineWidth = 2.5;
+  g.beginPath();
+  g.moveTo(x - 20, y - 5); g.lineTo(x + 20, y - 5);
+  g.stroke();
+
+  // Spinning rotor discs
+  const spinW = 9 + Math.sin(t * 0.045) * 4;
+  g.fillStyle = droneEdge;
+  g.globalAlpha = alpha * 0.45;
+  g.beginPath();
+  g.ellipse(x - 20, y - 8, Math.abs(spinW), 2.5, 0, 0, Math.PI * 2);
+  g.ellipse(x + 20, y - 8, Math.abs(spinW), 2.5, 0, 0, Math.PI * 2);
+  g.fill();
+  g.globalAlpha = alpha;
+
+  // Fuselage pod
+  g.fillStyle = droneBody;
+  g.strokeStyle = droneEdge;
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.roundRect(x - 12, y - 4, 24, 10, 5);
+  g.fill();
+  g.stroke();
+
+  // Nose beacon LED
+  g.fillStyle = accent;
+  g.beginPath();
+  g.arc(x - 7, y + 1, 2.5, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+}
+
+function drawReticle(g, x, y, t, color){
+  g.save();
+  g.strokeStyle = color;
+  g.lineWidth = 1.8;
+  const r = 24 + Math.sin(t * 0.01) * 2;
+  const b = 7;
+  // 4 corner brackets
+  g.beginPath();
+  g.moveTo(x - r, y - r + b); g.lineTo(x - r, y - r); g.lineTo(x - r + b, y - r);
+  g.moveTo(x + r - b, y - r); g.lineTo(x + r, y - r); g.lineTo(x + r, y - r + b);
+  g.moveTo(x - r, y + r - b); g.lineTo(x - r, y + r); g.lineTo(x - r + b, y + r);
+  g.moveTo(x + r - b, y + r); g.lineTo(x + r, y + r); g.lineTo(x + r, y + r - b);
+  g.stroke();
+
+  // Rotating dashed inner circle
+  g.translate(x, y);
+  g.rotate(t * 0.0025);
+  g.setLineDash([4, 4]);
+  g.lineWidth = 1.2;
+  g.beginPath();
+  g.arc(0, 0, 17, 0, Math.PI * 2);
+  g.stroke();
+  g.setLineDash([]);
+  g.restore();
+}
+
+function drawSim(now){
+  const cv = $('simCanvas');
+  if (!cv) return;
+  const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const dt = simViz.lastTs ? Math.min(0.05, Math.max(0.001, (now - simViz.lastTs) / 1000)) : 0.016;
+  simViz.lastTs = now;
+
+  // Smooth drone distance interpolation
+  const goalCm = simViz.hasTarget ? simViz.targetCm : 94;
+  simViz.droneCm += (goalCm - simViz.droneCm) * Math.min(1, dt * 8.5);
+
+  const leftX = 64;
+  const rightX = W - 26;
+  const spanW = Math.max(100, rightX - leftX);
+  const cmToX = cm => leftX + (Math.max(0, Math.min(105, cm)) / SCALE_CM) * spanW;
+  const groundY = H - 30;
+  const droneY = H * 0.45 + (mode !== 'idle' && simViz.hasTarget ? Math.sin(now * 0.005) * 3 : 0);
+  const launcherY = H * 0.45;
+  const zoneX = cmToX(DETECT_CM);
+
+  const bg1 = cssVar('--sim-bg') || '#070d1d';
+  const bg2 = cssVar('--sim-bg2') || '#0d1833';
+  const gridCol = cssVar('--sim-grid') || 'rgba(56,189,248,.08)';
+  const axisCol = cssVar('--sim-axis') || 'rgba(124,141,176,.35)';
+  const txtCol = cssVar('--sim-text') || '#94a3b8';
+  const hudBg = cssVar('--sim-hud-bg') || 'rgba(15,23,42,.80)';
+  const gr = cssVar('--gr') || '#22c55e';
+  const bl = cssVar('--bl') || '#3b82f6';
+  const rd = cssVar('--rd') || '#ef4444';
+  const cy = cssVar('--cy') || '#38bdf8';
+
+  const st = mode === 'idle' ? 'OFFLINE' : simViz.state;
+  const stateCol = st === 'SIMULATED EVENT' ? rd : st === 'TARGET DETECTED' ? bl : st === 'SEARCHING' ? gr : txtCol;
+
+  // Background gradient
+  const grad = g.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, bg1);
+  grad.addColorStop(1, bg2);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, H);
+
+  // Subtle radar grid
+  g.strokeStyle = gridCol;
+  g.lineWidth = 1;
+  for (let cm = 0; cm <= 100; cm += 10){
+    const gx = cmToX(cm);
+    g.beginPath(); g.moveTo(gx, 12); g.lineTo(gx, groundY); g.stroke();
+  }
+  for (let y = 36; y < groundY; y += 36){
+    g.beginPath(); g.moveTo(leftX, y); g.lineTo(rightX, y); g.stroke();
+  }
+
+  // Detection / Affect Zone shading (0 to DETECT_CM)
+  g.fillStyle = st === 'SIMULATED EVENT' ? 'rgba(239,68,68,.15)' : st === 'TARGET DETECTED' ? 'rgba(59,130,246,.16)' : 'rgba(59,130,246,.08)';
+  g.fillRect(leftX, 12, zoneX - leftX, groundY - 12);
+  g.strokeStyle = st === 'SIMULATED EVENT' ? rd : bl;
+  g.lineWidth = 1.6;
+  g.setLineDash([5, 4]);
+  g.beginPath(); g.moveTo(zoneX, 12); g.lineTo(zoneX, groundY); g.stroke();
+  g.setLineDash([]);
+  g.font = '600 10px Segoe UI, Arial, sans-serif';
+  g.fillStyle = st === 'SIMULATED EVENT' ? rd : bl;
+  g.fillText('AFFECT ZONE \u2264 ' + DETECT_CM + ' cm', leftX + 6, groundY - 8);
+
+  // Ground axis & scale ticks
+  g.strokeStyle = axisCol;
+  g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(leftX, groundY); g.lineTo(rightX, groundY); g.stroke();
+  g.fillStyle = txtCol;
+  g.font = '10px Segoe UI, Arial, sans-serif';
+  for (let cm = 0; cm <= 100; cm += 25){
+    const tx = cmToX(cm);
+    g.beginPath(); g.moveTo(tx, groundY); g.lineTo(tx, groundY + 5); g.stroke();
+    const lbl = cm + ' cm';
+    const tw = g.measureText(lbl).width;
+    g.fillText(lbl, tx - tw / 2, groundY + 18);
+  }
+
+  // Green radar sweep during SEARCHING
+  if (st === 'SEARCHING'){
+    const sweepRatio = ((now * 0.00055) % 1);
+    const sx = leftX + sweepRatio * spanW;
+    const sGrad = g.createLinearGradient(sx - 38, 0, sx, 0);
+    sGrad.addColorStop(0, 'rgba(34,197,94,0)');
+    sGrad.addColorStop(1, 'rgba(34,197,94,.18)');
+    g.fillStyle = sGrad;
+    g.fillRect(Math.max(leftX, sx - 38), 12, Math.min(38, sx - leftX), groundY - 12);
+    g.strokeStyle = 'rgba(34,197,94,.6)';
+    g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(sx, 12); g.lineTo(sx, groundY); g.stroke();
+  }
+
+  // Ultrasonic sonar wave rings from ADGM launcher
+  if (mode !== 'idle'){
+    const waveCount = 3;
+    const maxArcR = Math.min(spanW * 0.65, 220);
+    for (let i = 0; i < waveCount; i++){
+      const phase = ((now * 0.0008 + i / waveCount) % 1);
+      const r = 14 + phase * maxArcR;
+      const alpha = (1 - phase) * (st === 'SIMULATED EVENT' ? 0.5 : 0.35);
+      g.save();
+      g.strokeStyle = stateCol;
+      g.globalAlpha = alpha;
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.arc(leftX, launcherY, r, -0.32, 0.32);
+      g.stroke();
+      g.restore();
+    }
+  }
+
+  // ADGM Launcher / Sensor unit on the left
+  g.save();
+  const lCol = cssVar('--sim-launcher') || '#334155';
+  const lEdge = cssVar('--sim-launcher-edge') || '#64748b';
+  // Base pedestal
+  g.fillStyle = lCol;
+  g.strokeStyle = lEdge;
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.moveTo(22, groundY);
+  g.lineTo(30, launcherY + 14);
+  g.lineTo(48, launcherY + 14);
+  g.lineTo(56, groundY);
+  g.closePath();
+  g.fill();
+  g.stroke();
+  // Launcher barrel / sensor pod
+  g.beginPath();
+  g.roundRect(18, launcherY - 11, 44, 22, 5);
+  g.fill();
+  g.stroke();
+  // Ultrasonic transducer eyes
+  g.fillStyle = cy;
+  g.beginPath();
+  g.arc(57, launcherY - 5, 3, 0, Math.PI * 2);
+  g.arc(57, launcherY + 5, 3, 0, Math.PI * 2);
+  g.fill();
+  // Status LED on launcher
+  g.fillStyle = stateCol;
+  g.beginPath();
+  g.arc(28, launcherY, 3.5, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = txtCol;
+  g.font = '700 9px Segoe UI, Arial, sans-serif';
+  g.fillText('ADGM', 24, launcherY - 15);
+  g.restore();
+
+  // Drone & Lock-on Reticle
+  const droneX = cmToX(simViz.droneCm);
+  const droneAlpha = (mode !== 'idle' && simViz.hasTarget) ? 1.0 : 0.32;
+
+  if (mode !== 'idle' && simViz.hasTarget && (st === 'TARGET DETECTED' || st === 'SIMULATED EVENT')){
+    // Range vector line from launcher to drone
+    g.save();
+    g.strokeStyle = st === 'SIMULATED EVENT' ? rd : bl;
+    g.lineWidth = 1.4;
+    g.setLineDash([4, 4]);
+    g.beginPath();
+    g.moveTo(leftX, launcherY);
+    g.lineTo(droneX, droneY);
+    g.stroke();
+    g.setLineDash([]);
+    g.restore();
+  }
+
+  drawDrone(g, droneX, droneY, now, droneAlpha, st);
+
+  if (mode !== 'idle' && simViz.hasTarget && (st === 'TARGET DETECTED' || st === 'SIMULATED EVENT')){
+    drawReticle(g, droneX, droneY, now, st === 'SIMULATED EVENT' ? rd : bl);
+  }
+
+  // Interceptor projectile flight & impact trigger
+  if (simViz.proj && simViz.proj.active){
+    const elapsed = now - simViz.proj.startTs;
+    const p = Math.min(1, elapsed / simViz.proj.duration);
+    const liveDestCm = simViz.hasTarget ? simViz.droneCm : simViz.proj.targetCm;
+    const px = cmToX(simViz.proj.startCm + (liveDestCm - simViz.proj.startCm) * p);
+    const py = launcherY + (droneY - launcherY) * p;
+
+    // Exhaust trail
+    const trailGrad = g.createLinearGradient(Math.max(leftX, px - 42), py, px, py);
+    trailGrad.addColorStop(0, 'rgba(245,158,11,0)');
+    trailGrad.addColorStop(1, 'rgba(239,68,68,.95)');
+    g.strokeStyle = trailGrad;
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(Math.max(leftX, px - 42), py);
+    g.lineTo(px, py);
+    g.stroke();
+
+    // Projectile warhead
+    g.fillStyle = '#fde047';
+    g.beginPath();
+    g.arc(px, py, 4, 0, Math.PI * 2);
+    g.fill();
+
+    if (p >= 1){
+      simViz.proj.active = false;
+      spawnBlast(px, py);
+    }
+  }
+
+  // Shockwaves
+  for (let i = simViz.shockwaves.length - 1; i >= 0; i--){
+    const sw = simViz.shockwaves[i];
+    sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 8) + 32 * dt;
+    sw.life -= dt * 1.35;
+    if (sw.life <= 0){ simViz.shockwaves.splice(i, 1); continue; }
+    g.save();
+    g.strokeStyle = sw.color;
+    g.globalAlpha = Math.max(0, sw.life);
+    g.lineWidth = 2.6 * sw.life;
+    g.beginPath();
+    g.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+  }
+
+  // Blast particles
+  for (let i = simViz.particles.length - 1; i >= 0; i--){
+    const pt = simViz.particles[i];
+    pt.x += pt.vx * dt;
+    pt.y += pt.vy * dt;
+    pt.vx *= 0.94;
+    pt.vy *= 0.94;
+    pt.life -= pt.decay * dt;
+    if (pt.life <= 0){ simViz.particles.splice(i, 1); continue; }
+    g.save();
+    g.fillStyle = pt.color;
+    g.globalAlpha = Math.max(0, pt.life);
+    g.beginPath();
+    g.arc(pt.x, pt.y, pt.r * pt.life, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+
+  // Subtle red impact flash overlay
+  if (simViz.flashAlpha > 0){
+    g.fillStyle = 'rgba(239,68,68,' + (simViz.flashAlpha * 0.14).toFixed(3) + ')';
+    g.fillRect(0, 0, W, H);
+    simViz.flashAlpha = Math.max(0, simViz.flashAlpha - dt * 1.4);
+  }
+
+  // HUD Overlay (Top Left Status + Top Right Range Readout)
+  let hudMsg = 'STANDBY \u00b7 CONNECT SERIAL OR START DEMO';
+  if (mode !== 'idle'){
+    if (st === 'SIMULATED EVENT') hudMsg = 'INTERCEPT / BLAST TRIGGERED';
+    else if (st === 'TARGET DETECTED') hudMsg = 'TARGET LOCKED';
+    else if (!simViz.hasTarget) hudMsg = 'NO TARGET IN RANGE';
+    else hudMsg = 'SEARCHING \u00b7 SCANNING SECTOR';
+  }
+
+  g.font = '700 11px Segoe UI, Arial, sans-serif';
+  const hudPadX = 10;
+  const hudW = g.measureText(hudMsg).width + 26;
+  g.fillStyle = hudBg;
+  g.strokeStyle = st === 'SIMULATED EVENT' ? rd : cssVar('--line');
+  g.lineWidth = 1;
+  g.beginPath();
+  g.roundRect(12, 10, hudW, 24, 999);
+  g.fill();
+  g.stroke();
+
+  g.fillStyle = stateCol;
+  g.beginPath();
+  g.arc(24, 22, 4, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = st === 'SIMULATED EVENT' ? rd : cssVar('--txt');
+  g.fillText(hudMsg, 33, 26);
+
+  const rangeStr = (mode !== 'idle' && simViz.hasTarget)
+    ? ('RANGE: ' + simViz.targetCm.toFixed(1) + ' cm  |  ZONE: \u2264 ' + DETECT_CM + ' cm')
+    : ('RANGE: -- cm  |  ZONE: \u2264 ' + DETECT_CM + ' cm');
+  const rW = g.measureText(rangeStr).width + hudPadX * 2;
+  if (W - rW - 14 > hudW + 22){
+    g.fillStyle = hudBg;
+    g.strokeStyle = cssVar('--line');
+    g.beginPath();
+    g.roundRect(W - rW - 12, 10, rW, 24, 999);
+    g.fill();
+    g.stroke();
+    g.fillStyle = txtCol;
+    g.fillText(rangeStr, W - rW - 12 + hudPadX, 26);
+  }
+}
+
+function simLoop(now){
+  drawSim(now);
+  requestAnimationFrame(simLoop);
+}
+requestAnimationFrame(simLoop);
+
+// ---------- Demo mode: plays the same messages the firmware would send ----------
+function demoTick(){
+  const D = demo, jit = () => (Math.random() - .5) * 0.8;
+  let d = null;
+  switch (D.phase){
+    case 'away':                                   // object out of range -> no echo
+      if (--D.n <= 0){ D.phase = 'approach'; D.d = 100; }
+      break;
+    case 'approach':                               // ~12-22 cm/s toward the sensor
+      D.d -= 3 + Math.random() * 2.5; d = D.d + jit();
+      D.hits = d <= DETECT_CM ? D.hits + 1 : 0;
+      if (D.hits >= 3){ D.phase = 'detect'; D.n = 4; D.state = 'TARGET DETECTED'; D.hits = 0; }
+      break;
+    case 'detect':                                 // 1 s hold
+      d = D.d + jit();
+      if (--D.n <= 0){ D.phase = 'event'; D.n = 6; D.state = 'SIMULATED EVENT'; }
+      break;
+    case 'event':                                  // 1.5 s of red flashing
+      d = D.d + jit();
+      if (--D.n <= 0){ D.phase = 'after'; D.n = 6; }
+      break;
+    case 'after':                                  // 1.5 s hold, then auto-reset
+      d = D.d + jit();
+      if (--D.n <= 0){ D.phase = 'retreat'; D.state = 'SEARCHING'; }
+      break;
+    case 'retreat':                                // object moves away
+      D.d += 3 + Math.random() * 2.5; d = D.d + jit();
+      if (D.d >= 100){ D.phase = 'away'; D.n = 4; }
+      break;
+  }
+  onData({state: D.state, distance: d === null ? -1 : Math.max(0.5, +d.toFixed(1))});
+}
+function startDemo(){
+  resetUI(); setMode('demo');
+  log('Demo started (simulated data)');
+  demo = {phase:'away', n:3, d:100, hits:0, state:'SEARCHING'};
+  demoTick();
+  demoTimer = setInterval(demoTick, 250);
+}
+function stopDemo(){
+  if (mode !== 'demo') return;
+  clearInterval(demoTimer); demoTimer = null;
+  resetUI(); setMode('idle');
+  log('Demo stopped');
+}
+const toggleDemo = () => { audioInit(); mode === 'demo' ? stopDemo() : startDemo(); };
+$('demoBtn').addEventListener('click', toggleDemo);
+$('floatDemo').addEventListener('click', toggleDemo);
+
+// ---------- Real hardware over Web Serial ----------
+if (!('serial' in navigator)){
+  $('connectBtn').disabled = true;
+  $('connectBtn').textContent = 'Serial: Chrome/Edge only';
+  $('connectBtn').title = 'Web Serial needs desktop Chrome or Edge (over HTTPS). Demo mode works in any browser.';
+}
+
+// Mark sensor offline if serial data stops (firmware is silent for ~4 s during a demo sequence)
+setInterval(() => {
+  if (mode !== 'serial' || !lastRx) return;
+  const lim = (!prevState || prevState === 'SEARCHING') ? 2000 : 6000;
+  if (performance.now() - lastRx > lim){
+    $('sens').textContent = 'OFFLINE'; $('sens').style.color = 'var(--rd)';
+    $('trk').textContent = 'NO TARGET'; streak = 0;
+  }
+}, 500);
+
+$('connectBtn').addEventListener('click', async () => {
+  audioInit();
+  let p;
+  try { p = await navigator.serial.requestPort(); }
+  catch (e){ if (e.name !== 'NotFoundError') alert('Could not select a serial port: ' + e.message); return; }
+  stopDemo();
+  try { await p.open({ baudRate: 115200 }); }
+  catch (e){ alert('Could not open the serial port: ' + e.message + '\n(Is it open in another program, such as a serial monitor?)'); return; }
+
+  port = p; resetUI(); setMode('serial'); log('Serial port connected');
+  const dec = new TextDecoderStream();
+  const piped = port.readable.pipeTo(dec.writable).catch(() => {});
+  reader = dec.readable.getReader();
+  let buf = '';
+  try {
+    while (true){
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += value;
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const line of lines){
+        const s = line.trim();
+        if (s.startsWith('{') && s.endsWith('}')){
+          let o = null;
+          try { o = JSON.parse(s); } catch (e) {}
+          if (o && typeof o === 'object') onData(o);
+        }
+      }
+    }
+  } catch (e){ log('Serial read stopped: ' + e.message); }
+
+  // Clean shutdown (Disconnect button, unplugged cable, or read error)
+  try { await reader.cancel(); } catch (e) {}
+  await piped;
+  try { await port.close(); } catch (e) {}
+  port = null; reader = null;
+  resetUI(); setMode('idle'); log('Serial port disconnected');
+});
+
+$('disconnectBtn').addEventListener('click', async () => {
+  $('disconnectBtn').disabled = true;
+  if (reader){ try { await reader.cancel(); } catch (e) {} }
+});
+
+applyZone(DETECT_CM);
+resetUI();
+log('Ready. Press "Start Demo" for simulated data, or connect the device over serial.');
+</script>
+</body>
+</html>
